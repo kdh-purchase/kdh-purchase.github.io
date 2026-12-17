@@ -62,16 +62,17 @@ nav a[aria-current=page]{color:var(--navy);border-bottom-color:var(--sky);font-w
 .hero{position:relative;overflow:hidden;background:var(--bg)}
 .hero::before{content:"";position:absolute;left:0;bottom:0;width:55%;height:46%;background:var(--sky);opacity:.85;clip-path:polygon(0 30%,100% 100%,0 100%)}
 .hero::after{content:"";position:absolute;right:0;top:0;width:34%;height:58%;background:var(--pinksoft);clip-path:polygon(100% 0,100% 100%,0 0)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(36px,6vw,80px)}
-.eyebrow{display:block;font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--blue);margin:0 0 10px;letter-spacing:0}
-h1{font-size:clamp(34px,5.2vw,52px);line-height:1.08;margin:0 0 14px;color:var(--navy);font-weight:900;letter-spacing:-.02em}
-.hero .lead{font-size:17px;color:var(--muted);margin:0 0 22px;max-width:34em}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;padding-top:clamp(14px,1.8vw,24px);padding-bottom:clamp(16px,2vw,26px)}
+.eyebrow{display:block;font-size:clamp(16px,1.8vw,20px);font-weight:700;color:var(--blue);margin:0 0 6px;letter-spacing:0}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.08;margin:0 0 8px;color:var(--navy);font-weight:900;letter-spacing:-.02em}
+.hero .lead{font-size:15px;color:var(--muted);margin:0 0 12px;max-width:40em}
+.qlabel{display:block;font-size:17px;font-weight:900;color:var(--navy);margin:0 0 6px}
 .qs{display:flex;gap:8px;background:var(--surface);border:2px solid var(--sky);border-radius:14px;padding:6px 6px 6px 16px;box-shadow:var(--shadow);max-width:560px}
 input[type=search]::-webkit-search-cancel-button{display:none}
 .qs input{flex:1;border:0;background:transparent;outline:0;font-size:17px;min-height:44px}
 .qs button,.btn{border:0;background:var(--navy);color:var(--surface);font-weight:700;border-radius:10px;padding:0 18px;min-height:44px;cursor:pointer;font-size:15px}
 .qs button:hover,.btn:hover{background:var(--blue)}
-.hero .pic{justify-self:center;width:min(100%,380px);padding:7%;border-radius:50%;background:light-dark(transparent,#E6EFF8)}
+.hero .pic{justify-self:center;width:min(100%,240px);padding:4%;border-radius:50%;background:light-dark(transparent,#E6EFF8)}
 .face{position:relative;filter:drop-shadow(0 18px 24px rgba(37,67,111,.18))}
 .face img{width:100%;height:auto}
 .face svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -89,22 +90,24 @@ input[type=search]::-webkit-search-cancel-button{display:none}
   body.sub .buddy{right:calc((100vw - 1180px)/2 - 210px)}
   body.sub .page{padding-right:max(4vw,16px)}
 }
+@media(max-height:700px) and (min-width:761px){.hero .pic{width:min(100%,190px)}.hero .wrap{padding-top:10px;padding-bottom:12px}.hero .lead{margin-bottom:8px}.contents{padding-top:12px}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:-1;width:min(62%,240px)}.hero::before{width:90%;height:30%}}
 
 /* 메뉴 (Contents) */
-.contents{padding-block:clamp(32px,5vw,60px)}
-.chead{text-align:left;margin-bottom:22px}
-.chead::before{content:"";display:block;width:56px;height:3px;background:var(--blue);margin-bottom:12px}
-.chead h2{font-size:clamp(28px,3.6vw,38px);margin:0;color:var(--navy);line-height:1.1;font-weight:900}
-.chead p{margin:6px 0 0;color:var(--muted)}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.contents{padding-block:clamp(16px,2.2vw,28px) clamp(20px,2.6vw,32px)}
+.chead{text-align:left;margin-bottom:12px;display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.chead::before{content:"";display:block;flex-basis:100%;width:56px;max-width:56px;height:3px;background:var(--blue);margin-bottom:4px}
+.chead h2{font-size:clamp(26px,3vw,32px);margin:0;color:var(--navy);line-height:1.1;font-weight:900}
+.chead p{margin:0;color:var(--muted);font-size:15px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;list-style:none;margin:0;padding:0}
 @media(max-width:720px){.menu{grid-template-columns:1fr}}
-.menu a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 18px;align-items:center;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px;box-shadow:var(--shadow);min-height:118px;transition:border-color .15s,transform .15s}
+.menu li{display:flex}
+.menu a{flex:1;display:grid;align-content:center;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 18px;align-items:center;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);min-height:76px;transition:border-color .15s,transform .15s}
 .menu a:hover{border-color:var(--sky);transform:translateY(-2px)}
-.menu .no{grid-row:span 2;font-variant-numeric:tabular-nums;width:1.3em;font-size:34px;font-weight:400;color:var(--sky);line-height:1;align-self:start;position:relative;padding-top:10px}
+.menu .no{grid-row:span 2;font-variant-numeric:tabular-nums;width:1.3em;font-size:30px;font-weight:400;color:var(--sky);line-height:1;align-self:start;position:relative;padding-top:10px}
 .menu .no::before{content:"";position:absolute;top:0;left:2px;width:16px;height:2px;background:var(--navy)}
-.menu b{font-size:19px;color:var(--navy)}
-.menu small{grid-column:2;font-size:14px;color:var(--muted);line-height:1.45}
+.menu b{font-size:18px;color:var(--navy)}
+.menu small{grid-column:2;font-size:14px;color:var(--muted);line-height:1.4}
 .menu .live{grid-row:span 2;grid-column:3;text-align:right;font-weight:700;color:var(--teal);font-size:15px;line-height:1.3}
 .menu .live em{display:block;font-style:normal;font-size:13px;color:var(--muted);font-weight:500}
 @media(max-width:420px){.menu a{grid-template-columns:auto minmax(0,1fr)}.menu .live{grid-row:auto;grid-column:2;text-align:left}}
@@ -136,12 +139,12 @@ h3{font-size:20px;color:var(--navy);margin:0 0 12px}
 .status{font-size:14px;color:var(--muted);margin:0 0 10px}
 .status b{color:var(--ink)}
 
-.favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.fav{padding:16px;display:flex;flex-direction:column;gap:4px;position:relative}
+.favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));grid-auto-flow:row;gap:10px}
+.fav{padding:12px 14px;display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;align-items:center;gap:4px 8px}
 .fav .c{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:18px;color:var(--blue)}
-.fav .n{font-weight:700;color:var(--ink);line-height:1.4}
-.fav .s{font-size:14px;color:var(--muted);line-height:1.4}
-.fav .f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.fav .copy{grid-column:5;justify-self:end;min-height:34px;padding:0 10px}
+.fav .n{grid-column:1/-1;font-weight:700;color:var(--ink);line-height:1.35;margin-top:4px}
+.fav .s{grid-column:1/-1;font-size:14px;color:var(--muted);line-height:1.35}
 .unit{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);background:var(--soft);border-radius:6px;padding:2px 8px}
 
 .copy{border:1px solid var(--line);background:var(--surface);color:var(--navy);font-size:14px;font-weight:500;padding:0 12px;border-radius:9px;cursor:pointer;min-height:38px;white-space:nowrap}
@@ -241,12 +244,12 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .cfilter{display:flex;align-items:center;gap:10px;padding:4px 6px 4px 14px;max-width:520px;margin-bottom:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .cfilter input{flex:1;border:0;background:transparent;outline:0;font-size:16px;min-height:44px}
 .people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media(max-width:900px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.people{grid-template-columns:1fr;gap:8px}}
-.pc{padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
-.pc .job{font-weight:700;color:var(--navy);font-size:15px;line-height:1.35}
+@media(max-width:760px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.people{grid-template-columns:1fr;gap:8px}}
+.pc{padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:end}
+.pc .job{grid-column:1/-1;font-weight:700;color:var(--navy);font-size:14px;line-height:1.35;white-space:nowrap;letter-spacing:-.02em;margin-bottom:2px}
 .pc .who{grid-column:1;color:var(--muted);font-size:14px}
-.pc .ext{grid-column:2;grid-row:1/span 3;text-align:right;font-size:26px;font-weight:900;color:var(--blue);line-height:1}
+.pc .ext{grid-column:2;grid-row:2/span 2;text-align:right;font-size:24px;font-weight:900;color:var(--blue);line-height:1}
 .pc .ext small{display:block;font-size:13px;font-weight:500;color:var(--muted);font-family:"IBM Plex Mono",monospace;margin-top:4px}
 .pc.me{border-color:var(--sky)}
 
@@ -289,6 +292,7 @@ footer .flogo{height:22px;width:auto}
       <div>
         <h1><span class="eyebrow">강동성심병원 구매관리팀</span>구매/청구 도우미</h1>
         <p class="lead">물품코드 찾기부터 정기물품 불출일, 창고 개방시간, 담당자 내선번호까지 한 곳에서 확인하세요.</p>
+        <label class="qlabel" for="home-q">물품코드 바로검색</label>
         <form class="qs" id="home-form" role="search">
           <input id="home-q" type="search" placeholder="품목명·코드·프린터 모델 (예: 토너 M402)" autocomplete="off" aria-label="물품코드 바로 검색">
           <button type="submit">검색</button>
@@ -343,7 +347,7 @@ footer .flogo{height:22px;width:auto}
 <section data-view="schedule" hidden>
   <div class="wrap page">
     <a class="crumb" href="#">처음으로</a>
-    <div class="ptitle"><div><h2>정기물품 불출일 · 월청구 안내</h2><p>각 부서에서 청구한 정기물품은 아래 일정으로 지급됩니다.</p></div></div>
+    <div class="ptitle"><div><h2>정기물품 불출일 · 월청구 안내</h2></div></div>
     <div class="card issue">
       <div class="big">
         <span class="lab" id="iss-lab"></span>
@@ -352,7 +356,6 @@ footer .flogo{height:22px;width:auto}
       </div>
       <div class="slots" id="slots"></div>
     </div>
-    <p class="note" id="iss-last" style="margin-top:10px"></p>
 
     <div class="sec">
       <h3>정기물품 월청구 일정</h3>
@@ -379,7 +382,7 @@ footer .flogo{height:22px;width:auto}
 <section data-view="warehouse" hidden>
   <div class="wrap page">
     <a class="crumb" href="#">처음으로</a>
-    <div class="ptitle"><div><h2>창고 개방시간</h2><p>구매관리팀 창고와 물류센터는 아래 시간에 운영됩니다. 위치와 시간을 확인하고 방문해 주세요.</p></div></div>
+    <div class="ptitle"><div><h2>창고 개방시간</h2></div></div>
     <div class="wh" id="wh"></div>
   </div>
 </section>
@@ -388,8 +391,8 @@ footer .flogo{height:22px;width:auto}
 <section data-view="contacts" hidden>
   <div class="wrap page">
     <a class="crumb" href="#">처음으로</a>
-    <div class="ptitle" style="margin-bottom:14px"><div><h2>담당자 · 내선번호</h2><p>업무별 담당자에게 바로 연락하세요.</p></div></div>
-    <h3>구매관리팀 담당자 <span class="note" style="font-weight:400">· 큰 숫자가 내선번호</span></h3>
+    <div class="ptitle" style="margin-bottom:14px"><div><h2>담당자 · 내선번호</h2></div></div>
+    <h3>구매관리팀 담당자</h3>
     <div class="people" id="staff"></div>
     <h3 style="margin-top:22px">창고 · 협력업체</h3>
     <div class="people" id="places"></div>
@@ -419,7 +422,7 @@ footer .flogo{height:22px;width:auto}
 <script>
 {
 /* ===== 운영 데이터: 매월 이 부분만 고치면 됩니다 ===== */
-const ISSUE = { date: [2026, 12, 29], last: [2026, 11, 26] };   // 금월 정기물품 불출일, 지난 불출일
+const ISSUE = { date: [2026, 12, 29] };   // 금월 정기물품 불출일
 const SLOTS = [
   { k: "1차", t: "오후 2:00 ~ 3:30", s: "14:00", e: "15:30", w: "병동, 중환자실, 수술실, 중앙공급실, 회복실, 응급실, 인공신장실, 분만실, 신생아실 등" },
   { k: "2차", t: "오후 3:30 ~ 5:00", s: "15:30", e: "17:00", w: "외래, 진료지원, 행정, 기타부서" },
@@ -433,16 +436,16 @@ const STAFF = [
   { job: "일반비품(가구·가전) · 의료용품", who: "정근 대리", tel: "02-2152-1056" },
   { job: "의료장비 · 의료비품", who: "최혜정 대리", tel: "02-2224-2133" },
   { job: "의료장비(응급) · 잡소모품 · 리스", who: "김태우 계장", tel: "02-2152-1058" },
-  { job: "시약 · 인쇄물 · 일반비품(전산) · 사무용품", who: "엄춘기 주임", tel: "02-2152-1052" },
+  { job: "시약 · 인쇄물 · 일반비품(전산)|사무용품", who: "엄춘기 주임", tel: "02-2152-1052" },
   { job: "의료소모품 · 치과소모품", who: "한재석 주임", tel: "02-2224-2134" },
   { job: "의료장비(임대) · 정비보수비", who: "이성준 주임", tel: "02-2152-1057" },
 ];
 const PLACES = [
   { job: "구매관리팀 창고", who: "구매관리팀", tel: "02-2224-2571", where: "웰빙센터 6층" },
   { job: "물류센터(의료소모품)", who: "리노 메디칼", tel: "02-2224-2135", where: "본관 지하2층" },
-  { job: "소화 의공팀", who: "소화 의공팀", tel: "02-2224-2305" },
+  { job: "의공팀 (의료장비 수리)", who: "(주)소화", tel: "02-2224-2305", where: "본관 지하2층" },
 ];
-const FAV = ["GGJ00423", "GGJ00414", "GGP01400", "GGC00651", "GPT04526", "GPT04527", "GGZ07180", "GPJ02900", "GPJ03510"];
+const FAV = ["GGP01400", "GPT04526", "GPT04527", "GGZ07180", "GPJ02900", "GPJ03510", "GGJ00423", "GGJ00414", "GGC00651"];   // 1행 왼쪽→오른쪽, 2행 왼쪽→오른쪽 순서
 const DATES = { updated: "2026.12.17", codes: "2026.09.16", favs: "2026.12.17" };   // updated = 페이지 수정일 (화면 하단 표기)
 /* ================================================== */
 
@@ -550,7 +553,7 @@ const MAX = 200;
 const CHIPS = [["손소독제", "손소독제"], ["프린터 토너", "토너"], ["바구니", "바구니"], ["박스·포장", "박스"], ["장갑", "장갑"], ["건전지", "건전지"], ["화이트보드", "화이트보드"]];
 
 function renderFavs() {
-  $("favs").innerHTML = FAV.map(c => BY.get(c)).filter(Boolean).map(it => `<div class="card fav"><span class="c">${esc(it.code)}</span><span class="n">${esc(it.name)}</span><span class="s">${esc([it.model, it.spec].filter(Boolean).join(" · "))}</span><div class="f"><span><span class="unit">${esc(it.unit)}</span> ${badge(it.billing)}</span><button type="button" class="copy" data-copy="${esc(it.code)}">코드 복사</button></div></div>`).join("");
+  $("favs").innerHTML = FAV.map(c => BY.get(c)).filter(Boolean).map(it => `<div class="card fav"><span class="c">${esc(it.code)}</span><span class="unit">${esc(it.unit)}</span>${badge(it.billing)}<span></span><button type="button" class="copy" data-copy="${esc(it.code)}">코드 복사</button><span class="n">${esc(it.name)}</span><span class="s">${esc([it.model, it.spec].filter(Boolean).join(" · "))}</span></div>`).join("");
 }
 function render(qv) {
   const q = qv.trim();
@@ -597,21 +600,20 @@ function renderSchedule() {
   $("iss-dt").textContent = `${iss.getMonth() + 1}월 ${iss.getDate()}일 (${WD[iss.getDay()]})`;
   $("iss-dd").textContent = diff > 0 ? `D-${diff}` : diff === 0 ? "오늘 불출" : "불출 완료";
   $("slots").innerHTML = SLOTS.map(s => `<div class="slot"><span class="k">${esc(s.k)}</span><span class="t">${esc(s.t)}</span><span class="w">${esc(s.w)}</span></div>`).join("") + `<p class="must">혼선을 막기 위해 불출일자와 시간을 꼭 지켜 주세요.</p>`;
-  $("iss-last").textContent = ISSUE.last ? `지난 불출일 ${fmtDate(ymd(ISSUE.last))}` : "";
   const d = t.getDate(), mo = t.getMonth() + 1, nmo = mo % 12 + 1;
   const inClaim = d >= CLAIM.from && d <= CLAIM.to;
   const st = $("claim-st");
-  st.textContent = inClaim ? `지금 ${mo}월 청구기간 (${mo}/${CLAIM.from}~${mo}/${CLAIM.to})` : d < CLAIM.from ? `${mo}월 청구기간 ${mo}/${CLAIM.from}~${mo}/${CLAIM.to}` : `${mo}월 청구 마감 · 다음 청구 ${nmo}/${CLAIM.from}~${nmo}/${CLAIM.to}`;
+  st.textContent = inClaim ? `지금 ${mo}월 청구기간 (${mo}월 ${CLAIM.from}일 ~ ${CLAIM.to}일)` : d < CLAIM.from ? `${mo}월 청구기간 ${mo}월 ${CLAIM.from}일 ~ ${CLAIM.to}일` : `${mo}월 청구 마감 · 다음 청구 ${nmo}월 ${CLAIM.from}일 ~ ${CLAIM.to}일`;
   st.className = "badge " + (inClaim ? "m" : "");
   const issuePassed = diff < 0;
   const steps = [
     { b: "정기물품 청구", s: "KAMIS에서 부서 정기물품을 청구합니다.", w: `매월 ${CLAIM.from}일 ~ ${CLAIM.to}일`, now: inClaim },
     { b: "구매관리팀 접수", s: "청구 내역을 접수하고 불출을 준비합니다.", w: "청구기간 이후", now: !inClaim && !issuePassed && diff > 0 },
-    { b: "정기물품 불출", s: "지정된 날짜·시간에 차수별로 수령합니다.", w: `금월 ${iss.getMonth() + 1}/${iss.getDate()}(${WD[iss.getDay()]})`, now: diff === 0 },
+    { b: "정기물품 불출", s: "지정된 날짜·시간에 차수별로 수령합니다.", w: `금월 ${iss.getMonth() + 1}월 ${iss.getDate()}일(${WD[iss.getDay()]})`, now: diff === 0 },
     { b: "부서입고 확인", s: "수령 후 KAMIS에서 부서입고를 확인합니다.", w: "물품 수령 직후", now: issuePassed },
   ];
   $("steps").innerHTML = steps.map(x => `<li class="${x.now ? "now" : ""}"><b>${esc(x.b)}</b><span>${esc(x.s)}</span><span class="when">${esc(x.w)}</span></li>`).join("");
-  $("m-sched").innerHTML = `${iss.getMonth() + 1}/${iss.getDate()}(${WD[iss.getDay()]})<em>${diff > 0 ? "D-" + diff : diff === 0 ? "오늘 불출" : "불출 완료"}</em>`;
+  $("m-sched").innerHTML = `${iss.getMonth() + 1}월 ${iss.getDate()}일(${WD[iss.getDay()]})<em>${diff > 0 ? "D-" + diff : diff === 0 ? "오늘 불출" : "불출 완료"}</em>`;
 }
 
 /* ---------- 창고 ---------- */
@@ -623,7 +625,7 @@ function renderWh() {
 }
 
 /* ---------- 담당자 ---------- */
-const personCard = p => `<div class="card pc"><span class="job">${esc(p.job)}</span><span class="who">${esc(p.who)}</span>${p.where ? `<span class="where">${esc(p.where)}</span>` : ""}<span class="ext" aria-label="내선 ${esc(ext(p.tel))}">${esc(ext(p.tel))}<small>${esc(p.tel)}</small></span></div>`;
+const personCard = p => `<div class="card pc"><span class="job">${p.job.split("|").map(esc).join("<br>")}</span><span class="who">${esc(p.who)}</span>${p.where ? `<span class="where">${esc(p.where)}</span>` : ""}<span class="ext" aria-label="내선 ${esc(ext(p.tel))}">${esc(ext(p.tel))}<small>${esc(p.tel)}</small></span></div>`;
 function renderPeople() {
   $("staff").innerHTML = STAFF.map(personCard).join("");
   $("places").innerHTML = PLACES.map(personCard).join("");
